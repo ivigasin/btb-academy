@@ -5,7 +5,8 @@
     python3 tools/check_docs.py docs/postponement --trace P-1 # follow one item
     python3 tools/check_docs.py docs/postponement --json      # everything as data
 
-The folder holds prd.md and architecture.md. Exit code 1 means at least one error.
+The folder holds prd.md and, once it is written, architecture.md (without it only the PRD is checked).
+Exit code 1 means at least one error.
 Only the Python standard library is used.
 """
 import json
@@ -32,7 +33,9 @@ ARCH_P = ["Formula", "Enforced by", "How", "Checked by", "Holds for any model ou
 
 
 def parse(path):
-    """Return the header, the items and the table rows of one document."""
+    """Return the header, the items and the table rows of one document, or None if it does not exist."""
+    if not path.exists():
+        return None
     text = path.read_text(encoding="utf-8")
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
     head = dict(re.findall(r"^(\w+):\s*(.*?)\s*$", m.group(1), re.M)) if m else {}
@@ -87,7 +90,8 @@ def check(prd, arch):
         errors.append(f"{Path(doc['path']).name}: {where}: {msg}")
 
     # --- both documents -------------------------------------------------
-    for doc, typ in ((prd, "prd"), (arch, "architecture")):
+    docs = [d for d in ((prd, "prd"), (arch, "architecture")) if d[0]]
+    for doc, typ in docs:
         for key in ("id", "type", "title", "status", "version", "owner", "date"):
             if not doc["head"].get(key):
                 err(doc, "header", f"'{key}' is missing")
@@ -107,9 +111,11 @@ def check(prd, arch):
         if doc["head"].get("status") == "approved" and of_kind(doc, "Q"):
             err(doc, "header", "status is 'approved' but open questions remain")
 
-    P, A = prd["items"], arch["items"]
-    known = set(P) | set(A) | {prd["head"].get("id"), arch["head"].get("id")}
-    for doc in (prd, arch):
+    P, A = prd["items"], (arch["items"] if arch else {})
+    known = set(P) | set(A) | {prd["head"].get("id"), prd["head"].get("architecture")}
+    if arch:
+        known.add(arch["head"].get("id"))
+    for doc, _ in docs:
         for it in doc["items"].values():
             for f, v in it["fields"].items():
                 for r in refs(v):
@@ -154,6 +160,8 @@ def check(prd, arch):
             err(prd, p["id"], "'From' must name a business rule")
 
     # --- architecture document -----------------------------------------
+    if arch is None:
+        return errors
     if arch["head"].get("implements") != prd["head"].get("id"):
         err(arch, "header", "'implements' must be the id of the PRD")
     if arch["head"].get("prd_version") != prd["head"].get("version"):
@@ -268,7 +276,7 @@ def check(prd, arch):
 
 def trace(prd, arch, start):
     """Everything one item names, and everything that names it, in both documents."""
-    docs = ((prd, "PRD"), (arch, "ARCH"))
+    docs = [d for d in ((prd, "PRD"), (arch, "ARCH")) if d[0]]
     if not any(start in d["items"] for d, _ in docs):
         return [f"{start} does not exist"]
     names = {r for d, _ in docs if start in d["items"] for v in d["items"][start]["fields"].values() for r in refs(v)}
@@ -292,14 +300,18 @@ def main():
         sys.exit(__doc__)
     folder = Path(args[0])
     prd, arch = parse(folder / "prd.md"), parse(folder / "architecture.md")
+    if prd is None:
+        sys.exit(f"{folder / 'prd.md'} does not exist")
     if "--trace" in sys.argv:
         print("\n".join(trace(prd, arch, sys.argv[sys.argv.index("--trace") + 1])))
         return
     if "--json" in sys.argv:
-        json.dump([{k: d[k] for k in ("path", "head", "items")} for d in (prd, arch)], sys.stdout, indent=1)
+        json.dump([{k: d[k] for k in ("path", "head", "items")} for d in (prd, arch) if d], sys.stdout, indent=1)
         return
     errors = check(prd, arch)
-    for doc in (prd, arch):
+    if arch is None:
+        print("architecture.md: not written yet, so only the PRD is checked")
+    for doc in (d for d in (prd, arch) if d):
         counts = {}
         for i in doc["order"]:
             counts[kind(i)] = counts.get(kind(i), 0) + 1

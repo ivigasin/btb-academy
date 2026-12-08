@@ -8,6 +8,8 @@ Files that go with the appendix.
 | `docs/postponement/architecture.md` | Example architecture document that implements that PRD. |
 | `templates/prd.md`, `templates/architecture.md` | Empty documents with every section and field. Copy them to `docs/<feature>/`. They fail the check until the placeholders are filled. |
 | `tools/check_docs.py` | The machine check. Python 3, standard library only. |
+| `tools/prompt-builder.html` | The prompt builder as a page: open it in a browser. No server, nothing leaves the page. |
+| `tools/prompts.py` | The same prompts on the command line, and the script that builds the page. |
 
 ## Use
 
@@ -17,7 +19,33 @@ python3 tools/check_docs.py docs/postponement --trace P-1  # everything tied to 
 python3 tools/check_docs.py docs/postponement --json       # all items as data, for a script or an agent
 ```
 
-The check exits with code 1 when it finds an error, so it can run in a pull request.
+The check exits with code 1 when it finds an error, so it can run in a pull request. A folder with only prd.md is checked
+as a PRD alone, so the product manager can run the check before the architecture document exists.
+
+## Prompts for the PM and the architect
+
+The documents are usually drafted by an AI agent. The prompt builder asks what you know and writes the prompt:
+the task, your answers, how to write the document, the template, and the rules of the check. What you leave
+empty becomes an open question in the document, not a guess.
+
+| Tab or command | Who | Makes a prompt for |
+| --- | --- | --- |
+| PRD, `prd` | Product manager | `prd.md`, with the invariants and temporal properties from your rules, and the ones you did not list |
+| Architecture, `architecture` | Architect | `architecture.md` from the PRD: every invariant enforced in code and proved by a check |
+| Review, `review` | Either | A list of findings for the review meeting: what the check cannot see |
+
+Open `tools/prompt-builder.html`, choose the tab, and press "Fill in the example" to see the postponement case.
+Answers stay in your browser between visits. On the command line:
+
+```
+python3 tools/prompts.py prd                              # asks the questions, prints the prompt
+python3 tools/prompts.py architecture --out prompt.md     # writes the prompt to a file
+python3 tools/prompts.py review --example --copy          # the example, copied to the clipboard
+python3 tools/prompts.py html                             # rebuild the page after a template or this README changes
+```
+
+Then give the prompt to Claude or to an agent that works in this repository, save its answer as
+`docs/<feature>/prd.md` or `architecture.md`, and run the check.
 
 ## What the check looks for
 
