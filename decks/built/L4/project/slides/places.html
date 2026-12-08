@@ -1,0 +1,17 @@
+<section id="places" class="content" data-transition="fade">
+<p class="eyebrow">OPTIONS AND TRADE-OFFS</p>
+<h2>Three places to keep the state</h2>
+<table>
+<tr class="thead">
+<th style="width:24%">Option</th>
+<th style="width:36%">How it works</th>
+<th style="width:40%">Trade-off</th>
+</tr>
+<tr><td>Process memory</td><td>Variables in the running process.</td><td>Simplest. Lost on every crash or deploy. The run cannot be resumed or inspected.</td></tr>
+<tr><td>Your own database</td><td>State and step results are saved after each transition.</td><td>Survives crashes. You write the resume, retry and timeout logic yourself.</td></tr>
+<tr><td>Durable execution engine</td><td>An engine records each step’s result and replays the run after a crash.</td><td>Resume, retries and timers come built in. You accept the engine’s rules for writing steps.</td></tr>
+</table>
+<p class="note">Engines of this kind include Temporal, Inngest and Hatchet.</p>
+<p class="foot">BTB Academy · Lesson 4 · Where the run lives · 5/11</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

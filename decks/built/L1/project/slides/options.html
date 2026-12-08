@@ -1,0 +1,17 @@
+<section id="options" class="content" data-transition="fade">
+<p class="eyebrow">OPTIONS AND TRADE-OFFS</p>
+<h2>Three ways to own the control flow</h2>
+<table>
+<tr class="thead">
+<th style="width:22%">Option</th>
+<th style="width:39%">How it works</th>
+<th style="width:39%">Trade-off</th>
+</tr>
+<tr><td>Free loop</td><td>The model is called in a loop until it says it is finished.</td><td>Fast to build. Nobody can say what state a run is in, or stop it at a defined point.</td></tr>
+<tr><td>Explicit state machine</td><td>Code holds the state and the transitions. The model is called inside a state, and its output is an event.</td><td>More design up front. Every run can be inspected, paused, resumed and audited.</td></tr>
+<tr><td>Fixed workflow</td><td>The steps are fixed in code and the model only fills in content.</td><td>Fully predictable. It cannot handle a case the steps did not foresee.</td></tr>
+</table>
+<p class="note">For a regulated fintech: the explicit state machine. An auditor first asks what state a run was in and why it moved.</p>
+<p class="foot">BTB Academy · Lesson 1 · An agent is a state machine · 9/13</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

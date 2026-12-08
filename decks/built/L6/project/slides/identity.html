@@ -1,0 +1,16 @@
+<section id="identity" class="content" data-transition="fade">
+<p class="eyebrow">OPTIONS AND TRADE-OFFS</p>
+<h2>Whose permissions does a tool run with?</h2>
+<table>
+<tr class="thead">
+<th style="width:24%">Option</th>
+<th style="width:36%">How it works</th>
+<th style="width:40%">Trade-off</th>
+</tr>
+<tr><td>The agent’s service account</td><td>One identity with broad rights, used for every user.</td><td>Simple. Any user can reach whatever the agent can reach.</td></tr>
+<tr><td>The end user’s permissions</td><td>Each call carries the user’s identity and the tool checks it.</td><td>The agent can never do more than the user. Identity must pass through every layer.</td></tr>
+<tr><td>A scoped grant per run</td><td>The run gets only the rights this task needs, for a limited time.</td><td>Least privilege. More machinery to issue and check grants.</td></tr>
+</table>
+<p class="foot">BTB Academy · Lesson 6 · The tool layer · 5/11</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

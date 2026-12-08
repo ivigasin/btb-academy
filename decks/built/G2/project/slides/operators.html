@@ -1,0 +1,19 @@
+<section id="operators" class="content" data-transition="fade">
+<p class="eyebrow">LINEAR TEMPORAL LOGIC (LTL)</p>
+<h2>Four operators</h2>
+<table>
+<tr class="thead">
+<th style="width:13%">Written</th>
+<th style="width:17%">Read as</th>
+<th style="width:38%">True of a behaviour when</th>
+<th style="width:32%">Example</th>
+</tr>
+<tr><td>G p</td><td>always p</td><td>p holds in every state</td><td>G (balance &gt;= 0)</td></tr>
+<tr><td>F p</td><td>eventually p</td><td>p holds now or in some later state</td><td>F settled</td></tr>
+<tr><td>X p</td><td>next p</td><td>p holds in the next state</td><td>requested =&gt; X pending</td></tr>
+<tr><td>p U q</td><td>p until q</td><td>q holds at some point, and p holds in every state before it</td><td>reserved U (settled or reversed)</td></tr>
+</table>
+<p class="note">G stands for “globally” and F for “finally”. Papers draw G as a box and F as a diamond.</p>
+<p class="foot">BTB Academy · Lesson 11 · Temporal logic: properties over time · 5/12</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

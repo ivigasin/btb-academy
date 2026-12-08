@@ -1,0 +1,26 @@
+<section id="code1" class="content" data-transition="fade">
+<p class="eyebrow">REGO</p>
+<h2>Allow, with a default of no</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">package megaloans.tools</p>
+<p class="cl cg">default allow := false</p>
+<p class="cl cg">allow if {</p>
+<p class="cl i4">input.tool == "postpone_repayment"</p>
+<p class="cl i4">input.days &lt;= 30</p>
+<p class="cl">}</p>
+<p class="cl cg">allow if {</p>
+<p class="cl i4">input.tool == "waive_fee"</p>
+<p class="cl i4">input.amount &lt;= data.limits.waive_fee</p>
+<p class="cl i4">input.approved_by != input.requested_by</p>
+<p class="cl">}</p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">DEFAULT</p><p class="cnt">Anything that no rule allows is denied.</p></div>
+<div class="cnb"><p class="cnl">OR</p><p class="cnt">Two rules with one name: either one is enough. Lines inside a rule mean “and”.</p></div>
+<div class="cnb"><p class="cnl">MISSING DATA</p><p class="cnt">A waiver with no approved_by matches no rule, so it is denied.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 16 · OPA: one place for “is this allowed?” · 5/11</p>
+<aside>Minutes 20 to 45. This code was run when the deck was built, on OPA 1.23.0, Rego v1 syntax. Type it live if you can; the output on the slide is what it printed. With the limit at 50: postpone 14 days, true; postpone 45 days, false; waive 40 with no approver, false; waive 40 approved by someone else, true; approved by the requester, false.</aside>
+</section>

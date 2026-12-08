@@ -1,0 +1,17 @@
+<section id="runtime" class="content" data-transition="fade">
+<p class="eyebrow">IN PRODUCTION</p>
+<h2>The same properties, checked at run time</h2>
+<table>
+<tr class="thead">
+<th style="width:26%">Property</th>
+<th style="width:34%">Check</th>
+<th style="width:40%">Example</th>
+</tr>
+<tr><td>Invariant: G p</td><td>A guard on every state change</td><td>Reject a write that would make a balance negative</td></tr>
+<tr><td>Response with a deadline</td><td>A monitor with a timer</td><td>Alert when a transfer has been pending for more than 24 hours</td></tr>
+<tr><td>Ordering</td><td>A state machine that refuses illegal transitions</td><td>No “released” before “approved”</td></tr>
+</table>
+<p class="note">One property can be a model property, a test and a runtime guard at the same time.</p>
+<p class="foot">BTB Academy · Lesson 12 · Checking properties · 9/12</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

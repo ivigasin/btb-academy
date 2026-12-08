@@ -1,0 +1,25 @@
+<section id="code1" class="content" data-transition="fade">
+<p class="eyebrow">FACTS, A RULE, TWO QUESTIONS</p>
+<h2>The smallest example</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">funded(avi, loan1).</p>
+<p class="cl">funded(noa, loan1).</p>
+<p class="cl">funded(dana, loan2).</p>
+<p class="cl">borrower(loan1, dana).</p>
+<p class="cl">borrower(loan2, omer).</p>
+<p class="cl cg">exposed(Lender, Who) :-</p>
+<p class="cl i4">funded(Lender, Loan),</p>
+<p class="cl i4">borrower(Loan, Who).</p>
+<p class="cl cg">?- exposed(avi, Who). <span class="cc"> % Who = dana</span></p>
+<p class="cl">?- exposed(Who, dana). <span class="cc"> % Who = avi ; Who = noa</span></p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">FACTS</p><p class="cnt">Five lines of data: who funded which loan, and who borrowed it.</p></div>
+<div class="cnb"><p class="cnl">RULE</p><p class="cnt">Read “:-” as “if” and the comma as “and”. Capital letters are variables.</p></div>
+<div class="cnb"><p class="cnl">BOTH DIRECTIONS</p><p class="cnt">One rule answers “who is avi exposed to?” and “who is exposed to dana?”.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 14 · Prolog: rules you can query · 5/11</p>
+<aside>Minutes 20 to 45. This code was run when the deck was built, on SWI-Prolog 10.1.21. Type it live if you can; the output on the slide is what it printed.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="places" class="content" data-transition="fade">
+<p class="eyebrow">WHERE IT GOES IN A SPEC</p>
+<h2>Three places for a formal statement</h2>
+<table>
+<tr class="thead">
+<th style="width:18%">Kind</th>
+<th style="width:38%">States</th>
+<th style="width:44%">Example</th>
+</tr>
+<tr><td>Precondition</td><td>What must hold before an operation runs</td><td>withdraw(w, x) requires x &gt; 0 and x &lt;= balance(w)</td></tr>
+<tr><td>Postcondition</td><td>What must hold after it</td><td>new balance(w) = old balance(w) - x</td></tr>
+<tr><td>Invariant</td><td>What holds in every state the system can reach</td><td>for all wallets w: balance(w) &gt;= 0</td></tr>
+</table>
+<p class="note">Preconditions and postconditions describe one step. An invariant describes every reachable state.</p>
+<p class="foot">BTB Academy · Lesson 10 · Formal logic: one sentence, one reading · 6/12</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

@@ -1,0 +1,11 @@
+<section id="props" class="content" data-transition="fade">
+<p class="eyebrow">PROPERTIES</p>
+<h2>What the context builder must guarantee</h2>
+<div class="cols">
+<div class="card"><p class="pr">NEVER</p><ul class="list"><li>One customer’s data never enters another customer’s run.</li><li>A secret never enters the context.</li></ul></div>
+<div class="card"><p class="pt">EVENTUALLY</p><ul class="list"><li>Every fact the model used can eventually be traced to its source.</li><li>Every stored context is eventually deleted under the retention rules.</li></ul></div>
+</div>
+<p class="note">Enforced by the context builder and the access filter in code. An instruction in the prompt is not a control.</p>
+<p class="foot">BTB Academy · Lesson 5 · Context architecture · 8/11</p>
+<aside>Minutes 50 to 60. Read each statement and ask one team which component should enforce it. Write the answers next to the statements.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="exercise" class="exercise" data-transition="fade">
+<p class="eyebrow">TRY IT IN YOUR TEAM · 20 MINUTES</p>
+<h2>Find the missing test</h2>
+<div class="cols">
+<div class="main">
+<p class="case">Start from the disagreement example (pip install z3-solver). Then a new rule: the fee is 2% of the amount, at least 5 and at most 50.</p>
+<ol class="stepss"><li>Run the example. Write its answer down as a test case.</li><li>Add the constraint pending == 0. What does the solver say, and why?</li><li>Write the fee rule. Ask: can the fee be larger than the amount?</li><li>Add a rule that prevents it, and ask again.</li></ol>
+</div>
+<div class="sides">
+<div class="boxs"><p class="bl">PM</p><p class="bvs">Reads the output aloud and says whether it matches the intent.</p></div>
+<div class="boxs"><p class="bl">DEVELOPERS</p><p class="bvs">One laptop per team. One types, the others predict each result first.</p></div>
+<div class="boxs"><p class="bl">ARCHITECTS</p><p class="bvs">Help with the tool, not with the answer.</p></div>
+<div class="boxs"><p class="bl">OUTPUT</p><p class="bvs">One new test case, and the fee rule with its fix. Each team presents in two minutes.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 17 · Z3: find the input that breaks the rule · 9/11</p>
+<aside>Minutes 50 to 70. Checked answers: step 2 is unsat, the readings only differ when something is pending. Step 3 is sat, for example amount 1 gives fee 5; write the fee with If(...). Step 4, for example amount &gt;= 5, gives unsat.</aside>
+</section>

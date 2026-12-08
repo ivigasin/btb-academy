@@ -1,0 +1,16 @@
+<section id="policy" class="content" data-transition="fade">
+<p class="eyebrow">OPTIONS AND TRADE-OFFS</p>
+<h2>Where the policy lives</h2>
+<table>
+<tr class="thead">
+<th style="width:24%">Option</th>
+<th style="width:36%">How it works</th>
+<th style="width:40%">Trade-off</th>
+</tr>
+<tr><td>In the prompt</td><td>The model is told the rules.</td><td>Not a control. The model can be wrong or fooled.</td></tr>
+<tr><td>In the agent’s code</td><td>Rules are written into the service that runs the agent.</td><td>Enforced, but scattered. Hard to review and to change.</td></tr>
+<tr><td>In a separate policy service</td><td>One place answers: allow, deny or ask a human.</td><td>Reviewable, versioned and the same for every agent. One more service to run.</td></tr>
+</table>
+<p class="foot">BTB Academy · Lesson 7 · The control layer · 7/11</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

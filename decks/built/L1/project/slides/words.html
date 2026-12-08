@@ -1,0 +1,16 @@
+<section id="words" class="content" data-transition="fade">
+<p class="eyebrow">VOCABULARY</p>
+<h2>Three words carry the whole series</h2>
+<table>
+<tr class="thead">
+<th style="width:16%">Word</th>
+<th style="width:44%">Meaning</th>
+<th style="width:40%">In an agent run</th>
+</tr>
+<tr><td>State</td><td>What the run is doing right now. Exactly one at a time, stored outside the model.</td><td>Thinking, calling a tool, awaiting approval, done</td></tr>
+<tr><td>Event</td><td>Something that happened and may move the run.</td><td>A request arrives, the model proposes a step, a tool returns, a human approves, a timer fires</td></tr>
+<tr><td>Transition</td><td>A rule written in code: in this state, on this event, go to that state.</td><td>Awaiting approval, then “approved” arrives, so the run moves to calling the tool</td></tr>
+</table>
+<p class="foot">BTB Academy · Lesson 1 · An agent is a state machine · 5/13</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

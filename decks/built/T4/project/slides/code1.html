@@ -1,0 +1,25 @@
+<section id="code1" class="content" data-transition="fade">
+<p class="eyebrow">PYTHON API</p>
+<h2>Find the disagreement</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">from z3 import *</p>
+<p class="cl cg">balance, pending, x = Ints("balance pending x")</p>
+<p class="cl">allow_a = x &lt;= balance <span class="cc"> # reading A</span></p>
+<p class="cl">allow_b = x &lt;= balance + pending <span class="cc"> # reading B</span></p>
+<p class="cl cg">s = Solver()</p>
+<p class="cl">s.add(balance &gt;= 0, pending &gt;= 0, x &gt; 0)</p>
+<p class="cl">s.add(allow_a != allow_b) <span class="cc"> # they disagree</span></p>
+<p class="cl">print(s.check()) <span class="cc"> # sat</span></p>
+<p class="cl">print(s.model())</p>
+<p class="cl"><span class="cc"># [balance = 0, pending = 1, x = 1]</span></p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">UNKNOWNS</p><p class="cnt">balance, pending and x are symbols, not numbers.</p></div>
+<div class="cnb"><p class="cnl">THE QUESTION</p><p class="cnt">Is there a wallet where the two readings give different answers?</p></div>
+<div class="cnb"><p class="cnl">THE ANSWER</p><p class="cnt">sat: balance 0, pending 1, withdraw 1. That is the missing test.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 17 · Z3: find the input that breaks the rule · 5/11</p>
+<aside>Minutes 20 to 45. This code was run when the deck was built, on Z3 5.5.0 with the z3-solver Python package. Type it live if you can; the output on the slide is what it printed. Another Z3 version may print a different example; any example it prints is a valid missing test.</aside>
+</section>

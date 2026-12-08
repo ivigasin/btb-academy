@@ -1,0 +1,17 @@
+<section id="safety" class="content" data-transition="fade">
+<p class="eyebrow">TWO FAMILIES</p>
+<h2>Safety and liveness</h2>
+<table>
+<tr class="thead">
+<th style="width:13%">Kind</th>
+<th style="width:25%">Says</th>
+<th style="width:34%">How it is violated</th>
+<th style="width:28%">Example</th>
+</tr>
+<tr><td>Safety</td><td>Nothing bad ever happens</td><td>By a finite run: you can point at the step where it broke</td><td>G (balance &gt;= 0)</td></tr>
+<tr><td>Liveness</td><td>Something good eventually happens</td><td>Only by an endless run: at no step can you say it has failed</td><td>G (pending =&gt; F settled)</td></tr>
+</table>
+<p class="note">A deadline turns liveness into safety: “settled within 24 hours” can be checked at hour 24.</p>
+<p class="foot">BTB Academy · Lesson 11 · Temporal logic: properties over time · 8/12</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

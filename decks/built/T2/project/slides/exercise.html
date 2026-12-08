@@ -1,0 +1,18 @@
+<section id="exercise" class="exercise" data-transition="fade">
+<p class="eyebrow">READ IT IN YOUR TEAM · 20 MINUTES</p>
+<h2>Predict the output</h2>
+<div class="cols">
+<div class="main">
+<p class="case">The exposure rules from this lesson, on paper. The architects run them afterwards.</p>
+<ol class="steps"><li>Add a fact: noa lends to avi. Who is circular now?</li><li>Add one fact that makes noa circular.</li><li>Write a rule for “A and B are exposed to each other”.</li><li>Write the circular query in SQL. How long is it?</li></ol>
+</div>
+<div class="sides">
+<div class="boxs"><p class="bl">PM</p><p class="bvs">Predicts the result in business terms before the tool runs.</p></div>
+<div class="boxs"><p class="bl">DEVELOPERS</p><p class="bvs">Trace the rules by hand and write the changed rule.</p></div>
+<div class="boxs"><p class="bl">ARCHITECTS</p><p class="bvs">Run the tool at the end and show each team its result.</p></div>
+<div class="boxs"><p class="bl">OUTPUT</p><p class="bvs">Answers to steps 1 to 3 and the SQL from step 4. Each team presents in two minutes.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 15 · Datalog: recursive queries that stop · 9/11</p>
+<aside>Minutes 50 to 70. Checked answers: step 1, still avi, dana and omer, because nobody lends to noa. Step 2, any fact where someone in the circle lends to noa, for example exposed("omer", "noa"). Step 3, mutual(A, B) :- reaches(A, B), reaches(B, A). Step 4 needs a recursive common table expression.</aside>
+</section>

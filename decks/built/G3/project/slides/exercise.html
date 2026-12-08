@@ -1,0 +1,18 @@
+<section id="exercise" class="exercise" data-transition="fade">
+<p class="eyebrow">DECIDE IT IN YOUR TEAM · 20 MINUTES</p>
+<h2>Choose the check</h2>
+<div class="cols">
+<div class="main">
+<p class="case">Five MegaLoans properties: (a) a balance never goes below zero; (b) every pending transfer settles or reverses within 24 hours; (c) two workers never process the same payout at once; (d) the agent never calls a tool outside its scope; (e) a retry never sends a payment twice.</p>
+<ol class="stepss"><li>For each property, pick the main check: test, model, proof or runtime guard.</li><li>For each, say what that check would miss.</li><li>Pick the one property most worth a model, and name its variables.</li><li>Say how small the model can be and still show the bug.</li></ol>
+</div>
+<div class="sides">
+<div class="boxs"><p class="bl">PM</p><p class="bvs">Says what each property costs the business when it breaks.</p></div>
+<div class="boxs"><p class="bl">DEVELOPERS</p><p class="bvs">Choose the check for each property and say what it would miss.</p></div>
+<div class="boxs"><p class="bl">ARCHITECTS</p><p class="bvs">Challenge each choice: which run would this check never see?</p></div>
+<div class="boxs"><p class="bl">OUTPUT</p><p class="bvs">Five properties with a check each, and one model sketched. Each team presents in two minutes.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 12 · Checking properties · 10/12</p>
+<aside>Minutes 60 to 80. Expected: (a) runtime guard plus tests; (b) monitor with a timer; (c) and (e) are the ones worth a model, because they depend on the order of concurrent steps; (d) guard at the tool gateway. Two workers and one payout are enough to show (c).</aside>
+</section>

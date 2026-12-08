@@ -1,0 +1,29 @@
+<section id="code2" class="content" data-transition="fade">
+<p class="eyebrow">BEHAVIOUR, NEW IN ALLOY 6</p>
+<h2>The same check over time</h2>
+<div class="cw">
+<div class="code">
+<p class="cls">sig Lender {}</p>
+<p class="cls">sig Loan { var funders: set Lender }</p>
+<p class="cls cg">pred fund[l: Loan, x: Lender] {</p>
+<p class="cls i2">funders' = funders + l -&gt; x</p>
+<p class="cls">}</p>
+<p class="cls cg">fact behaviour {</p>
+<p class="cls i2">no funders</p>
+<p class="cls i2">always (funders' = funders or</p>
+<p class="cls i4">some l: Loan, x: Lender | fund[l, x])</p>
+<p class="cls">}</p>
+<p class="cls cg">assert fundedOnce {</p>
+<p class="cls i2">always all l: Loan | lone l.funders</p>
+<p class="cls">}</p>
+<p class="cls">check fundedOnce for 3</p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">VAR</p><p class="cnt">funders can change from one step to the next. funders' is its next value.</p></div>
+<div class="cnb"><p class="cnl">ALWAYS</p><p class="cnt">The operators of the logic lessons, as keywords: always, eventually, after.</p></div>
+<div class="cnb"><p class="cnl">RESULT</p><p class="cnt">A loan funded twice in two steps. Add “no l.funders” to fund and the check passes.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 18 · Alloy 6: test a design before the code · 6/11</p>
+<aside>Minutes 20 to 45. This code was NOT run when the deck was built: Alloy could not be installed in the build environment. Run it before the lesson and correct the slide if the tool disagrees. With no step count in the command, Alloy 6 explores traces of up to 10 steps.</aside>
+</section>

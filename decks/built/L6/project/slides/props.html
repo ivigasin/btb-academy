@@ -1,0 +1,11 @@
+<section id="props" class="content" data-transition="fade">
+<p class="eyebrow">PROPERTIES</p>
+<h2>What the tool layer must guarantee</h2>
+<div class="cols">
+<div class="card"><p class="pr">NEVER</p><ul class="list"><li>The agent never calls a tool outside its granted scope.</li><li>Content returned by a tool never changes what the agent is permitted to do.</li></ul></div>
+<div class="card"><p class="pt">EVENTUALLY</p><ul class="list"><li>Every tool call eventually returns a result, an error or a timeout.</li><li>Every grant eventually expires.</li></ul></div>
+</div>
+<p class="note">Enforced by the tool gateway and by each tool’s own checks. Never by the prompt.</p>
+<p class="foot">BTB Academy · Lesson 6 · The tool layer · 8/11</p>
+<aside>Minutes 50 to 60. Read each statement and ask one team which component should enforce it. Write the answers next to the statements.</aside>
+</section>

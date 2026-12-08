@@ -1,0 +1,59 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T16:21:12Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "BTB Academy 12: Checking properties",
+ "order": [
+  "cover",
+  "failure",
+  "question",
+  "methods",
+  "checker",
+  "loop",
+  "limits",
+  "proofs",
+  "runtime",
+  "exercise",
+  "takeaways",
+  "btb"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "The opening failure and the question it raises.",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "The concepts, the notation or the code, with MegaLoans examples.",
+   "start": "methods"
+  },
+  "s3": {
+   "description": "The team exercise.",
+   "start": "exercise"
+  },
+  "s4": {
+   "description": "Debrief: the four teams present, the takeaways, the questions for BTB.",
+   "start": "takeaways"
+  }
+ },
+ "faces": {
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

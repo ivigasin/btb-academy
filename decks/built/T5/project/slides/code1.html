@@ -1,0 +1,26 @@
+<section id="code1" class="content" data-transition="fade">
+<p class="eyebrow">STRUCTURE</p>
+<h2>A claim the design does not keep</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">sig User {}</p>
+<p class="cl">sig Payout {</p>
+<p class="cl i2">requester: one User,</p>
+<p class="cl i2">approvers: set User</p>
+<p class="cl">}</p>
+<p class="cl">pred executable[p: Payout] { #p.approvers &gt;= 2 }</p>
+<p class="cl cg">assert noSelfApproval {</p>
+<p class="cl i2">all p: Payout | executable[p] implies</p>
+<p class="cl i4">p.requester not in p.approvers</p>
+<p class="cl">}</p>
+<p class="cl">check noSelfApproval for 4</p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">MODEL</p><p class="cnt">Users and payouts. A payout can be executed when it has two approvers.</p></div>
+<div class="cnb"><p class="cnl">CLAIM</p><p class="cnt">The requester never approves their own payout.</p></div>
+<div class="cnb"><p class="cnl">RESULT</p><p class="cnt">A counterexample: the requester is one of the two approvers. The spec never excluded it.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 18 · Alloy 6: test a design before the code · 5/11</p>
+<aside>Minutes 20 to 45. This code was NOT run when the deck was built: Alloy could not be installed in the build environment. Run it before the lesson and correct the slide if the tool disagrees.</aside>
+</section>

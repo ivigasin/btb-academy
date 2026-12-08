@@ -1,0 +1,18 @@
+<section id="exercise" class="exercise" data-transition="fade">
+<p class="eyebrow">READ IT IN YOUR TEAM · 20 MINUTES</p>
+<h2>Find the counterexample by hand</h2>
+<div class="cols">
+<div class="main">
+<p class="case">The four-eyes model, on paper. The architects run Alloy afterwards.</p>
+<ol class="steps"><li>Draw an instance that breaks noSelfApproval.</li><li>Change the model so that the claim holds.</li><li>Write one more claim about payouts, in words.</li><li>Guess: will the tool find a counterexample to it?</li></ol>
+</div>
+<div class="sides">
+<div class="boxs"><p class="bl">PM</p><p class="bvs">Predicts the result in business terms before the tool runs.</p></div>
+<div class="boxs"><p class="bl">DEVELOPERS</p><p class="bvs">Trace the rules by hand and write the changed rule.</p></div>
+<div class="boxs"><p class="bl">ARCHITECTS</p><p class="bvs">Run the tool at the end and show each team its result.</p></div>
+<div class="boxs"><p class="bl">OUTPUT</p><p class="bvs">One drawing, one fixed model and one new claim. The architects check them live.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 18 · Alloy 6: test a design before the code · 9/11</p>
+<aside>Minutes 50 to 70. Before the lesson, install Alloy 6 from alloytools.org (it needs Java) and run both models. One fix for step 2: count only approvers other than the requester, #(p.approvers - p.requester) &gt;= 2.</aside>
+</section>

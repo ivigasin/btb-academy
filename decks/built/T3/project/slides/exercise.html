@@ -1,0 +1,18 @@
+<section id="exercise" class="exercise" data-transition="fade">
+<p class="eyebrow">TRY IT IN YOUR TEAM · 20 MINUTES</p>
+<h2>Change the policy</h2>
+<div class="cols">
+<div class="main">
+<p class="case">Open play.openpolicyagent.org, set the Rego version to v1 and type in the allow rules. Put {"limits": {"waive_fee": 50}} in the data panel.</p>
+<ol class="stepss"><li>Send a waiver of 40 with no approver. Read the decision.</li><li>Add an approver who is also the requester. Explain the decision.</li><li>Add a rule: postponing more than 30 days is allowed with an approver.</li><li>Write one input that must be denied, and check that it is.</li></ol>
+</div>
+<div class="sides">
+<div class="boxs"><p class="bl">PM</p><p class="bvs">Reads the output aloud and says whether it matches the intent.</p></div>
+<div class="boxs"><p class="bl">DEVELOPERS</p><p class="bvs">One laptop per team. One types, the others predict each result first.</p></div>
+<div class="boxs"><p class="bl">ARCHITECTS</p><p class="bvs">Help with the tool, not with the answer.</p></div>
+<div class="boxs"><p class="bl">OUTPUT</p><p class="bvs">The new rule and three inputs with their decisions. Each team presents in two minutes.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 16 · OPA: one place for “is this allowed?” · 9/11</p>
+<aside>Minutes 50 to 70. Expected: step 1 false, step 2 false because the approver equals the requester. Step 3 is a third allow rule with input.days &gt; 30 and an approved_by check.</aside>
+</section>

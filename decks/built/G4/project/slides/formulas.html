@@ -1,0 +1,17 @@
+<section id="formulas" class="content" data-transition="fade">
+<p class="eyebrow">IN TEMPORAL LOGIC</p>
+<h2>Four agent properties</h2>
+<table>
+<tr class="thead">
+<th style="width:28%">Property</th>
+<th style="width:44%">Formula</th>
+<th style="width:28%">Enforced by</th>
+</tr>
+<tr><td>No tool call outside scope</td><td>G (executed(c) =&gt; in_scope(c))</td><td>The tool gateway</td></tr>
+<tr><td>No risky action without approval</td><td>G (executed(c) and risky(c) =&gt; approved(c))</td><td>The state machine and the policy service</td></tr>
+<tr><td>Every run ends</td><td>G (started =&gt; F (done or failed or escalated))</td><td>A step limit and timeouts</td></tr>
+<tr><td>Every approval request is answered</td><td>G (requested =&gt; F (approved or denied or expired))</td><td>A timer on the waiting state</td></tr>
+</table>
+<p class="foot">BTB Academy · Lesson 13 · Logic for agents · 6/11</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

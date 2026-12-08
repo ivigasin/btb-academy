@@ -1,0 +1,16 @@
+<section id="step" class="content" data-transition="fade">
+<p class="eyebrow">ONE STEP, DONE DURABLY</p>
+<h2>Record, call, record, move</h2>
+<div class="chain">
+<div class="node"><h3>Save intent</h3><p class="cb">Store the step and its idempotency key.</p></div>
+<x-connector class="arr"></x-connector>
+<div class="node"><h3>Call the tool</h3><p class="cb">Send the key with the call.</p></div>
+<x-connector class="arr"></x-connector>
+<div class="node"><h3>Save result</h3><p class="cb">Store what came back, or the error.</p></div>
+<x-connector class="arr"></x-connector>
+<div class="node"><h3>Move state</h3><p class="cb">Apply the transition only now.</p></div>
+</div>
+<p class="note">A crash at any point leaves enough on record to repeat the step without repeating its effect.</p>
+<p class="foot">BTB Academy · Lesson 4 · Where the run lives · 7/11</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

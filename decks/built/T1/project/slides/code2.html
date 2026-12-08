@@ -1,0 +1,25 @@
+<section id="code2" class="content" data-transition="fade">
+<p class="eyebrow">MEGALOANS</p>
+<h2>A search through a state machine</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">step(requested, approved).</p>
+<p class="cl">step(requested, rejected).</p>
+<p class="cl">step(approved, paid_out).</p>
+<p class="cl">step(requested, paid_out). <span class="cc"> % the bug</span></p>
+<p class="cl cg">path(S, S, [S]).</p>
+<p class="cl">path(S, T, [S|Rest]) :-</p>
+<p class="cl i4">step(S, Next), path(Next, T, Rest).</p>
+<p class="cl cg">skips_approval(P) :-</p>
+<p class="cl i4">path(requested, paid_out, P),</p>
+<p class="cl i4">\+ member(approved, P).</p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">THE MODEL</p><p class="cnt">Four transitions of a payout. One of them should not be there.</p></div>
+<div class="cnb"><p class="cnl">THE QUESTION</p><p class="cnt">?- skips_approval(P).   Read “\+” as “it cannot be shown that”.</p></div>
+<div class="cnb"><p class="cnl">THE ANSWER</p><p class="cnt">P = [requested, paid_out]. Prolog returns the path itself, as a list.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 14 · Prolog: rules you can query · 6/11</p>
+<aside>Minutes 20 to 45. This code was run when the deck was built, on SWI-Prolog 10.1.21. Type it live if you can; the output on the slide is what it printed. The query skips_approval(P) returned exactly one path.</aside>
+</section>

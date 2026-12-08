@@ -1,0 +1,4 @@
+exposed(avi, dana).  exposed(dana, omer).
+exposed(omer, avi).  exposed(noa, dana).
+reaches(A, B) :- exposed(A, B).
+reaches(A, C) :- reaches(A, B), exposed(B, C).

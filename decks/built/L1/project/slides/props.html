@@ -1,0 +1,11 @@
+<section id="props" class="content" data-transition="fade">
+<p class="eyebrow">PROPERTIES</p>
+<h2>What the state machine must guarantee</h2>
+<div class="cols">
+<div class="card"><p class="pr">NEVER</p><ul class="list"><li>A run is never in two states at once.</li><li>A transition never happens without a rule in code that allows it.</li></ul></div>
+<div class="card"><p class="pt">EVENTUALLY</p><ul class="list"><li>Every run eventually reaches a final state: done, failed or escalated.</li><li>Every state that is not final has at least one event that leaves it.</li></ul></div>
+</div>
+<p class="note">Enforced by the code that stores the state and applies transitions. Not by the prompt.</p>
+<p class="foot">BTB Academy · Lesson 1 · An agent is a state machine · 10/13</p>
+<aside>Minutes 50 to 60. Read each statement and ask one team which component should enforce it. Write the answers next to the statements.</aside>
+</section>

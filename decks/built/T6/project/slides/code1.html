@@ -1,0 +1,21 @@
+<section id="code1" class="content" data-transition="fade">
+<p class="eyebrow">LEAN 4</p>
+<h2>Two small theorems</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">theorem two_plus_two : 2 + 2 = 4 := by</p>
+<p class="cl i2">decide</p>
+<p class="cl cg"><span class="cc">-- a 1% fee is never more than the amount</span></p>
+<p class="cl">theorem fee_le (amount : Nat) :</p>
+<p class="cl i4">amount / 100 &lt;= amount := by</p>
+<p class="cl i2">omega</p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">STATEMENT</p><p class="cnt">A theorem is a name, a claim and a proof. “by” starts a proof written with tactics.</p></div>
+<div class="cnb"><p class="cnl">TACTICS</p><p class="cnt">decide computes the answer. omega proves facts about whole-number arithmetic.</p></div>
+<div class="cnb"><p class="cnl">FOR ALL</p><p class="cnt">fee_le holds for every amount, not only for the amounts somebody tried.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 19 · Lean 4: proofs that a machine checks · 5/11</p>
+<aside>Minutes 20 to 45. This code was NOT run when the deck was built: Lean could not be installed in the build environment. Run it before the lesson and correct the slide if the tool disagrees. Paste it into live.lean-lang.org: no red underline means the proofs are accepted.</aside>
+</section>

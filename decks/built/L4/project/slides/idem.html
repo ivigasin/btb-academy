@@ -1,0 +1,20 @@
+<section id="idem" class="content" data-transition="fade">
+<p class="eyebrow">SAFE TO REPEAT</p>
+<h2>Idempotency</h2>
+<div class="cards">
+<div class="card">
+<h3>The problem</h3>
+<p class="cb">The network fails after the bank received the instruction. You cannot know whether it happened.</p>
+</div>
+<div class="card">
+<h3>The key</h3>
+<p class="cb">Send a unique idempotency key with every side effect. The same key twice means one operation, done once.</p>
+</div>
+<div class="card">
+<h3>The rule</h3>
+<p class="cb">Save the key before the call. On a retry, reuse it. Never create a new key for a repeated step.</p>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 4 · Where the run lives · 6/11</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

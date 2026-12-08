@@ -1,0 +1,40 @@
+{
+  "name": "btb-academy-intros",
+  "version": "1.0.0",
+  "description": "Animated intro film for each BTB Academy lesson, built with Remotion",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/layout-utils": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.549",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "probe": "esbuild tools/probe.tsx --bundle --platform=node --format=cjs --outfile=out/probe.cjs --alias:remotion=./tools/remotion-shim.ts --alias:@remotion/fonts=./tools/fonts-stub.ts --loader:.json=json --log-level=warning && node out/probe.cjs",
+    "film": "node tools/build.mjs",
+    "films": "npm run probe && for n in $(seq 1 19); do node tools/build.mjs $n; done"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

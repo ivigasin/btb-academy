@@ -1,0 +1,18 @@
+<section id="exercise" class="exercise" data-transition="fade">
+<p class="eyebrow">TRY IT IN YOUR TEAM · 20 MINUTES</p>
+<h2>Change the rules</h2>
+<div class="cols">
+<div class="main">
+<p class="case">Open swish.swi-prolog.org and type in the state-machine example.</p>
+<ol class="steps"><li>Run ?- skips_approval(P). and read the answer.</li><li>Remove the bug and run it again.</li><li>Add a “cancelled” state that every other state can reach.</li><li>Ask for every path from “requested” to “cancelled”.</li></ol>
+</div>
+<div class="sides">
+<div class="boxs"><p class="bl">PM</p><p class="bvs">Reads the output aloud and says whether it matches the intent.</p></div>
+<div class="boxs"><p class="bl">DEVELOPERS</p><p class="bvs">One laptop per team. One types, the others predict each result first.</p></div>
+<div class="boxs"><p class="bl">ARCHITECTS</p><p class="bvs">Help with the tool, not with the answer.</p></div>
+<div class="boxs"><p class="bl">OUTPUT</p><p class="bvs">The changed program and the answers to steps 2 and 4. Each team presents in two minutes.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 14 · Prolog: rules you can query · 9/11</p>
+<aside>Minutes 50 to 70. Expected: step 2 answers false. Step 4 is ?- path(requested, cancelled, P). The number of paths depends on which states they connected to “cancelled”.</aside>
+</section>

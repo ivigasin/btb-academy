@@ -1,0 +1,18 @@
+<section id="exercise" class="exercise" data-transition="fade">
+<p class="eyebrow">WRITE IT IN YOUR TEAM · 20 MINUTES</p>
+<h2>Formalise three rules</h2>
+<div class="cols">
+<div class="main">
+<p class="case">MegaLoans rules, as a PM wrote them: (a) a loan cannot be funded twice; (b) only the borrower can change the repayment date; (c) every payout needs two approvers.</p>
+<ol class="stepss"><li>Write each rule with and, or, not, =&gt;, for all, exists.</li><li>For each rule, find a second reading and write that too.</li><li>Mark each one: precondition, postcondition or invariant.</li><li>Pick the reading the PM meant, and say how you would confirm it.</li></ol>
+</div>
+<div class="sides">
+<div class="boxs"><p class="bl">PM</p><p class="bvs">Says each rule in plain words and chooses the reading that was meant.</p></div>
+<div class="boxs"><p class="bl">DEVELOPERS</p><p class="bvs">Write the formula and look for a second reading of it.</p></div>
+<div class="boxs"><p class="bl">ARCHITECTS</p><p class="bvs">Check that the formula and the sentence say the same thing.</p></div>
+<div class="boxs"><p class="bl">OUTPUT</p><p class="bvs">Three rules, each written formally in two readings. Each team presents in two minutes.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 10 · Formal logic: one sentence, one reading · 10/12</p>
+<aside>Minutes 60 to 80. Possible answers: (a) invariant, for all loans l: funded_count(l) &lt;= 1. (b) precondition, change_date(u, l) requires u = borrower(l). (c) invariant, for all payouts p: executed(p) =&gt; exists a1, a2: a1 != a2 and approved(a1, p) and approved(a2, p). The second reading of (c) is two approvals from the same person.</aside>
+</section>

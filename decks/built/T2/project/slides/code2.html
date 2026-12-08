@@ -1,0 +1,26 @@
+<section id="code2" class="content" data-transition="fade">
+<p class="eyebrow">NEGATION</p>
+<h2>Four eyes, checked on the audit log</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">.decl executed(p: symbol)</p>
+<p class="cl">.decl approved(p: symbol, who: symbol)</p>
+<p class="cl">.input executed</p>
+<p class="cl">.input approved</p>
+<p class="cl">.decl two_approvers(p: symbol)</p>
+<p class="cl">.decl violation(p: symbol)</p>
+<p class="cl">.output violation</p>
+<p class="cl cg">two_approvers(P) :-</p>
+<p class="cl i4">approved(P, A), approved(P, B), A != B.</p>
+<p class="cl">violation(P) :-</p>
+<p class="cl i4">executed(P), !two_approvers(P).</p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">INPUT</p><p class="cnt">The facts are read from files, for example an export of the audit log.</p></div>
+<div class="cnb"><p class="cnl">NEGATION</p><p class="cnt">“!” means “cannot be derived”. Two approvals by one person do not count.</p></div>
+<div class="cnb"><p class="cnl">RESULT</p><p class="cnt">p1 approved by two people, p2 twice by one person, p3 by nobody: p2 and p3.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 15 · Datalog: recursive queries that stop · 6/11</p>
+<aside>Minutes 20 to 45. The rules and the result were checked in SWI-Prolog 10.1.21 when the deck was built. The Soufflé file itself was NOT run: run it before the lesson.</aside>
+</section>

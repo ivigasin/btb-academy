@@ -1,0 +1,25 @@
+<section id="code2" class="content" data-transition="fade">
+<p class="eyebrow">REGO</p>
+<h2>Deny, with reasons</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">deny contains msg if {</p>
+<p class="cl i4">input.tool == "waive_fee"</p>
+<p class="cl i4">input.amount &gt; data.limits.waive_fee</p>
+<p class="cl i4">msg := "fee waiver is over the limit"</p>
+<p class="cl">}</p>
+<p class="cl cg">deny contains msg if {</p>
+<p class="cl i4">input.tool == "waive_fee"</p>
+<p class="cl i4">not input.approved_by</p>
+<p class="cl i4">msg := "fee waiver needs an approver"</p>
+<p class="cl">}</p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">A SET</p><p class="cnt">deny collects the message of every rule that matches.</p></div>
+<div class="cnb"><p class="cnl">RESULT</p><p class="cnt">A waiver of 80 with no approver, limit 50: both messages come back.</p></div>
+<div class="cnb"><p class="cnl">TESTS</p><p class="cnt">Rules named test_… run with “opa test”. Policy gets unit tests, like code.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 16 · OPA: one place for “is this allowed?” · 6/11</p>
+<aside>Minutes 20 to 45. This code was run when the deck was built, on OPA 1.23.0, Rego v1 syntax. Type it live if you can; the output on the slide is what it printed. Three tests written for these rules passed with opa test.</aside>
+</section>

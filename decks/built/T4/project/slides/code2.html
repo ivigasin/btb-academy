@@ -1,0 +1,23 @@
+<section id="code2" class="content" data-transition="fade">
+<p class="eyebrow">PYTHON API</p>
+<h2>Show that a step keeps the invariant</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">a, b, x = Ints("a b x")</p>
+<p class="cl">a2, b2 = a - x, b + x <span class="cc"> # the transfer</span></p>
+<p class="cl">post = And(a2 &gt;= 0, a2 + b2 == a + b)</p>
+<p class="cl cg">pre = And(a &gt;= 0, b &gt;= 0, x &gt; 0, x &lt;= a)</p>
+<p class="cl">prove(Implies(pre, post)) <span class="cc"> # proved</span></p>
+<p class="cl cg">weak = And(a &gt;= 0, b &gt;= 0, x &gt; 0) <span class="cc"> # forgot x &lt;= a</span></p>
+<p class="cl">prove(Implies(weak, post)) <span class="cc"> # counterexample</span></p>
+<p class="cl"><span class="cc"># [b = 0, a = 0, x = 1]</span></p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">NO COUNTEREXAMPLE</p><p class="cnt">prove looks for an input that breaks the claim. None exists, so it holds for all integers.</p></div>
+<div class="cnb"><p class="cnl">WEAKER PRECONDITION</p><p class="cnt">Without x &lt;= a the solver finds a = 0, x = 1: a negative balance.</p></div>
+<div class="cnb"><p class="cnl">SCOPE</p><p class="cnt">This is about the formula. It says nothing about your service code.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 17 · Z3: find the input that breaks the rule · 6/11</p>
+<aside>Minutes 20 to 45. This code was run when the deck was built, on Z3 5.5.0 with the z3-solver Python package. Type it live if you can; the output on the slide is what it printed.</aside>
+</section>

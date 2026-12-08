@@ -1,0 +1,24 @@
+<section id="code1" class="content" data-transition="fade">
+<p class="eyebrow">RECURSION</p>
+<h2>Find the circle</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">.decl exposed(a: symbol, b: symbol)</p>
+<p class="cl">.decl reaches(a: symbol, b: symbol)</p>
+<p class="cl">.decl circular(a: symbol)</p>
+<p class="cl">.output circular</p>
+<p class="cl cg">exposed("avi", "dana"). exposed("dana", "omer").</p>
+<p class="cl">exposed("omer", "avi"). exposed("noa", "dana").</p>
+<p class="cl cg">reaches(A, B) :- exposed(A, B).</p>
+<p class="cl">reaches(A, C) :- reaches(A, B), exposed(B, C).</p>
+<p class="cl">circular(A) :- reaches(A, A).</p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">DIALECT</p><p class="cnt">This is Soufflé. Datalog has no single standard, so every engine differs a little.</p></div>
+<div class="cnb"><p class="cnl">RECURSION</p><p class="cnt">reaches is defined by itself. Plain Prolog loops on this data. Datalog stops.</p></div>
+<div class="cnb"><p class="cnl">OUTPUT</p><p class="cnt">circular: avi, dana, omer. Not noa: nobody lends to noa.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 15 · Datalog: recursive queries that stop · 5/11</p>
+<aside>Minutes 20 to 45. The rules and the output were checked in SWI-Prolog 10.1.21 with tabling when the deck was built. The Soufflé file itself was NOT run: run it before the lesson and correct the slide if Soufflé disagrees.</aside>
+</section>

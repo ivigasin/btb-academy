@@ -1,0 +1,18 @@
+<section id="transfer" class="content" data-transition="fade">
+<p class="eyebrow">THE SAME THREE WORDS WITHOUT AI</p>
+<h2>A money transfer is already a state machine</h2>
+<table>
+<tr class="thead">
+<th style="width:26%">State</th>
+<th style="width:48%">Event</th>
+<th style="width:26%">Next state</th>
+</tr>
+<tr><td>Pending</td><td>The bank confirms the transfer</td><td>Settled</td></tr>
+<tr><td>Pending</td><td>The bank rejects it, or the deadline passes</td><td>Reversed</td></tr>
+<tr><td>Settled</td><td>None. This is a final state.</td><td>None</td></tr>
+<tr><td>Reversed</td><td>None. This is a final state.</td><td>None</td></tr>
+</table>
+<p class="note">Every order, payment and loan is a state machine, whether or not anyone drew it.</p>
+<p class="foot">BTB Academy · Lesson 1 · An agent is a state machine · 6/13</p>
+<aside>Minutes 20 to 50. Walk through the slide in order; ask for one example from the room.</aside>
+</section>

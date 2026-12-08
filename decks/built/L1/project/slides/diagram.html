@@ -1,0 +1,34 @@
+<section id="diagram" class="content" data-transition="fade">
+<p class="eyebrow" style="position:absolute;left:128px;top:128px;width:1664px">AN AGENT RUN, DRAWN</p>
+<h2 style="position:absolute;left:128px;top:172px;width:1664px">One state calls the model. Code owns the rest.</h2>
+<p class="key">Arrow labels are events.<br>Rounded boxes are final states.</p>
+<div class="st" style="left:800px;top:272px"><p class="stn">Received</p><p class="sts">request stored</p></div>
+<div class="sth" style="left:800px;top:540px"><p class="stn">Thinking</p><p class="sts">the model is called</p></div>
+<div class="st" style="left:1472px;top:540px"><p class="stn">Calling a tool</p><p class="sts">code runs the step</p></div>
+<div class="st" style="left:800px;top:808px"><p class="stn">Awaiting approval</p><p class="sts">a human decides</p></div>
+<div class="stf" style="left:128px;top:540px"><p class="stn">Done</p><p class="sts">answer delivered</p></div>
+<div class="stf" style="left:128px;top:808px"><p class="stn">Escalated</p><p class="sts">a human takes over</p></div>
+<div class="stf" style="left:1472px;top:272px"><p class="stn">Failed</p><p class="sts">run stopped</p></div>
+<x-connector class="cn" x1="960" y1="376" x2="960" y2="540"></x-connector>
+<x-connector class="cn" x1="800" y1="572" x2="448" y2="572"></x-connector>
+<x-connector class="cn" x1="800" y1="616" x2="448" y2="844" route="elbow"></x-connector>
+<x-connector class="cn" x1="1120" y1="572" x2="1472" y2="572"></x-connector>
+<x-connector class="cn" x1="1472" y1="616" x2="1120" y2="616"></x-connector>
+<x-connector class="cn" x1="908" y1="644" x2="908" y2="808"></x-connector>
+<x-connector class="cn" x1="1012" y1="808" x2="1012" y2="644"></x-connector>
+<x-connector class="cn" x1="1120" y1="860" x2="1632" y2="644" route="hv"></x-connector>
+<x-connector class="cn" x1="800" y1="876" x2="448" y2="876"></x-connector>
+<x-connector class="cn" x1="1632" y1="540" x2="1632" y2="376"></x-connector>
+<p class="ev" style="left:976px;top:440px;width:280px;text-align:left">request accepted</p>
+<p class="ev" style="left:464px;top:528px;width:320px;text-align:center">answer proposed</p>
+<p class="ev" style="left:640px;top:660px;width:240px;text-align:left">step limit hit</p>
+<p class="ev" style="left:1136px;top:528px;width:320px;text-align:center">safe step proposed</p>
+<p class="ev" style="left:1136px;top:628px;width:320px;text-align:center">tool result</p>
+<p class="ev" style="left:628px;top:742px;width:264px;text-align:right">risky step proposed</p>
+<p class="ev" style="left:1028px;top:710px;width:140px;text-align:left">denied</p>
+<p class="ev" style="left:1228px;top:816px;width:240px;text-align:center">approved</p>
+<p class="ev" style="left:640px;top:832px;width:144px;text-align:center">timeout</p>
+<p class="ev" style="left:1338px;top:440px;width:278px;text-align:right">retries exhausted</p>
+<p class="foot">BTB Academy · Lesson 1 · An agent is a state machine · 8/13</p>
+<aside>Walk the happy path first: received, thinking, calling a tool, thinking, done. Then the approval branch. Then the three ways a run ends. Point out that the model is called in one state only.</aside>
+</section>

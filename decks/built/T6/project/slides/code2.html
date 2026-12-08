@@ -1,0 +1,26 @@
+<section id="code2" class="content" data-transition="fade">
+<p class="eyebrow">MEGALOANS</p>
+<h2>A transfer keeps the total</h2>
+<div class="cw">
+<div class="code">
+<p class="cl">structure Ledger where</p>
+<p class="cl i2">a : Nat</p>
+<p class="cl i2">b : Nat</p>
+<p class="cl cg">def transfer (l : Ledger) (x : Nat) : Ledger :=</p>
+<p class="cl i2">{ a := l.a - x, b := l.b + x }</p>
+<p class="cl cg">theorem keeps_total (l : Ledger) (x : Nat)</p>
+<p class="cl i4">(h : x &lt;= l.a) :</p>
+<p class="cl i4">(transfer l x).a + (transfer l x).b</p>
+<p class="cl i6">= l.a + l.b := by</p>
+<p class="cl i2">simp only [transfer]</p>
+<p class="cl i2">omega</p>
+</div>
+<div class="cnotes">
+<div class="cnb"><p class="cnl">THE ASSUMPTION</p><p class="cnt">h says the amount is at most the balance. It is part of the theorem.</p></div>
+<div class="cnb"><p class="cnl">REMOVE IT</p><p class="cnt">Without h the proof fails, and it should: the claim is then false.</p></div>
+<div class="cnb"><p class="cnl">THE POINT</p><p class="cnt">Lean forces the hidden assumption onto the page.</p></div>
+</div>
+</div>
+<p class="foot">BTB Academy · Lesson 19 · Lean 4: proofs that a machine checks · 6/11</p>
+<aside>Minutes 20 to 45. This code was NOT run when the deck was built: Lean could not be installed in the build environment. Run it before the lesson and correct the slide if the tool disagrees. Nat is a whole number that cannot go below zero, so l.a - x is 0 when x is larger than l.a: that is why the claim is false without h.</aside>
+</section>
