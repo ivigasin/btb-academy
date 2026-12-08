@@ -26,6 +26,8 @@ FIELDS = {
     "D": ["Decision", "Options", "Chosen", "Why", "Cost"],
 }
 PRD_P = ["Kind", "Statement", "From"]
+# The two kinds of property, and the part of section "Properties" each one is written under.
+PARTS = {"invariant": "Invariants", "temporal": "Temporal properties"}
 ARCH_P = ["Formula", "Enforced by", "How", "Checked by", "Holds for any model output"]
 
 
@@ -34,17 +36,18 @@ def parse(path):
     text = path.read_text(encoding="utf-8")
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
     head = dict(re.findall(r"^(\w+):\s*(.*?)\s*$", m.group(1), re.M)) if m else {}
-    items, order, dup, cur, table = {}, [], [], None, None
+    items, order, dup, cur, table, part = {}, [], [], None, None, ""
     for line in text.splitlines():
         h = re.match(rf"###\s+({ID})\s+(.+)", line)
         if h:
-            cur = {"id": h.group(1), "title": h.group(2).strip(), "fields": {}}
+            cur = {"id": h.group(1), "title": h.group(2).strip(), "fields": {}, "part": part}
             (dup if cur["id"] in items else order).append(cur["id"])
             items[cur["id"]] = cur
             table = None
             continue
         if line.startswith("#"):
             cur, table = None, None
+            part = line.lstrip("#").strip() if line.startswith("### ") else ""
             continue
         f = re.match(r"-\s+([A-Z][\w -]*?):\s*(.*)", line)
         if f and cur:
@@ -131,10 +134,22 @@ def check(prd, arch):
         for f in PRD_P:
             if not p["fields"].get(f):
                 err(prd, p["id"], f"field '{f}' is missing or empty")
-        if p["fields"].get("Kind") not in ("never", "eventually"):
-            err(prd, p["id"], "Kind must be 'never' or 'eventually'")
-        if p["fields"].get("Kind") == "eventually" and not p["fields"].get("Within"):
-            err(prd, p["id"], "an 'eventually' property needs 'Within': a deadline")
+        k = p["fields"].get("Kind")
+        if k not in PARTS:
+            err(prd, p["id"], "Kind must be 'invariant' or 'temporal'")
+        elif p["part"] != PARTS[k]:
+            err(prd, p["id"], f"{'an' if k == 'invariant' else 'a'} {k} property belongs under '### {PARTS[k]}'")
+        st = p["fields"].get("Statement", "")
+        if k == "invariant":
+            if not re.search(r"\b(never|always)\b", st):
+                err(prd, p["id"], "an invariant says what 'never' (or 'always') holds")
+            if p["fields"].get("Within"):
+                err(prd, p["id"], "an invariant holds in every state and has no deadline: remove 'Within'")
+        if k == "temporal":
+            if not re.search(r"\beventually\b", st):
+                err(prd, p["id"], "a temporal property says what 'eventually' happens")
+            if not p["fields"].get("Within"):
+                err(prd, p["id"], "a temporal property needs 'Within': a deadline")
         if not [r for r in refs(p["fields"].get("From")) if kind(r) == "BR"]:
             err(prd, p["id"], "'From' must name a business rule")
 
@@ -162,7 +177,18 @@ def check(prd, arch):
         for c in chks:
             if c in A and p["id"] not in refs(A[c]["fields"].get("Proves")):
                 err(arch, p["id"], f"names {c}, but {c} does not say it proves {p['id']}")
-        if p["id"] in P and P[p["id"]]["fields"].get("Kind") == "eventually":
+        k = P[p["id"]]["fields"].get("Kind") if p["id"] in P else None
+        if k in PARTS and p["part"] != PARTS[k]:
+            err(arch, p["id"], f"{'an' if k == 'invariant' else 'a'} {k} property of the PRD belongs under '### {PARTS[k]}'")
+        formula = p["fields"].get("Formula", "")
+        if k == "invariant":
+            if not formula.startswith("G ") or re.search(r"\bF\s*\(", formula):
+                err(arch, p["id"], "an invariant is written 'G (...)' with no 'F' inside")
+            if p["fields"].get("Deadline"):
+                err(arch, p["id"], "an invariant has no deadline: remove 'Deadline'")
+        if k == "temporal":
+            if not re.search(r"\bF\s*\(", formula):
+                err(arch, p["id"], "a temporal property is written with 'F (...)': eventually")
             if p["fields"].get("Deadline") != P[p["id"]]["fields"].get("Within"):
                 err(arch, p["id"], "'Deadline' must repeat the 'Within' of the PRD")
         if p["fields"].get("Holds for any model output") != "yes":

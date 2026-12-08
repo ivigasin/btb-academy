@@ -96,39 +96,47 @@ We want an AI agent to handle these requests, with a person deciding only the ca
 
 ## 6. Properties
 
+Two kinds of property. An invariant says what never happens: it must hold in every state the system can reach,
+at every moment, whatever the model says. A temporal property says what eventually happens: it is about where a
+request goes over time, so it needs a deadline. Each property comes from a business rule.
+
+### Invariants
+
 ### P-1 No long postponement without approval
-- Kind: never
+- Kind: invariant
 - Statement: A repayment is never postponed by more than 7 days without the approval of a credit officer.
 - From: BR-3
 
 ### P-2 No second postponement
-- Kind: never
+- Kind: invariant
 - Statement: A loan never has two postponements within twelve months.
 - From: BR-2
 
 ### P-3 No postponement in arrears
-- Kind: never
+- Kind: invariant
 - Statement: A repayment of a loan in arrears is never postponed.
 - From: BR-4
 
 ### P-4 Never more than 30 days
-- Kind: never
+- Kind: invariant
 - Statement: A repayment is never postponed by more than 30 days.
 - From: BR-3
 
 ### P-5 No false promise
-- Kind: never
+- Kind: invariant
 - Statement: A borrower is never told "postponed" while the due date in the loan system is unchanged.
 - From: BR-6
 
+### Temporal properties
+
 ### P-6 Every request ends
-- Kind: eventually
+- Kind: temporal
 - Statement: Every request eventually gets a final answer.
 - Within: 1 working day
 - From: BR-5
 
 ### P-7 Every approval request is decided
-- Kind: eventually
+- Kind: temporal
 - Statement: Every request sent to a credit officer is eventually approved, denied or handed to the support lead.
 - Within: 4 working hours
 - From: BR-5

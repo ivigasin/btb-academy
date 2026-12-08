@@ -25,7 +25,23 @@ In both documents: the header fields, a valid status, no ID used twice, every fi
 every ID that is named exists, no "TBD" or "TODO" in the text, and no open question in an approved document.
 
 In the PRD: every rule says what the system "shall" do, every rule has an acceptance example and the example
-points back, every property is "never" or "eventually" and comes from a rule, every "eventually" has a deadline.
+points back, every property comes from a rule and is one of two kinds (see below).
+
+## Invariants and temporal properties
+
+Section "Properties" of both documents has two parts, the two kinds of statement from lesson 2:
+
+| Part | Kind | Says | In the PRD | In the architecture document | Enforced by |
+| --- | --- | --- | --- | --- | --- |
+| `### Invariants` | `invariant` | what never happens, in any state the system can reach | "never" or "always", no deadline | `G (...)` with no `F` inside, no deadline | a guard on every state change: a transition that refuses, a write checked again, a database constraint |
+| `### Temporal properties` | `temporal` | what eventually happens, and by when | "eventually", with `Within` | `G (start => F (end))`, `Deadline` repeats `Within` | a way out of every state that is not final, and a timer |
+
+In the example, P-1 to P-5 are invariants (no long postponement without approval, no second postponement, none
+in arrears, never more than 30 days, no false promise). P-6 and P-7 are temporal properties (every request ends,
+every approval request is decided). The check fails when a property sits under the wrong part, or when its
+statement, formula or deadline does not fit its kind.
+
+## What else the check looks for
 
 In the architecture document: it names the PRD and the PRD version it was written for; every property of the
 PRD is there with a formula, a component and a check; the check says it proves that property; every deadline

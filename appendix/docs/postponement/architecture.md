@@ -43,6 +43,12 @@ Out of scope: the chat channel, the credit officer's login, the loan system itse
 Each property of the PRD, as a formula, with the component that enforces it and the check that proves it.
 `G` means always, `F` means eventually. `l` is a loan, `n` a number of days, `r` a run.
 
+### Invariants
+
+An invariant is written `G (...)` with no `F` inside: it holds in every state a run can reach. It is enforced by
+a guard on every state change (a transition that refuses, a write that is checked again, a database constraint),
+never by the prompt. P-1 to P-5 are invariants.
+
 ### P-1 No long postponement without approval
 - Formula: G (postponed(l, n) and n > 7 => approved(l, n))
 - Enforced by: C-1, C-4
@@ -77,6 +83,12 @@ Each property of the PRD, as a formula, with the component that enforces it and 
 - How: C-6 builds the "postponed" message only from a run in Granted, and takes the date from E-7.
 - Checked by: CHK-8
 - Holds for any model output: yes
+
+### Temporal properties
+
+A temporal property is written `G (start => F (end))`: whatever starts must end. It is enforced by a way out of
+every state that is not final and by a timer that carries the deadline of the PRD. P-6 and P-7 are temporal
+properties.
 
 ### P-6 Every request ends
 - Formula: G (received(r) => F (granted(r) or refused(r) or escalated(r)))

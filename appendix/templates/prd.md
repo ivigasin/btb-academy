@@ -46,13 +46,20 @@ architecture: ARCH-<NAME>
 
 ## 6. Properties
 
+An invariant says what never happens, in any state the system can reach. A temporal property says what
+eventually happens, and by when. Every property comes from a business rule.
+
+### Invariants
+
 ### P-1 <title>
-- Kind: never
+- Kind: invariant
 - Statement: <what must never happen>
 - From: BR-1
 
+### Temporal properties
+
 ### P-2 <title>
-- Kind: eventually
+- Kind: temporal
 - Statement: <what must eventually happen>
 - Within: <deadline>
 - From: BR-1

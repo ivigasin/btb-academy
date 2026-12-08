@@ -25,12 +25,22 @@ prd_version: <version of the PRD this was written for>
 
 ## 3. Properties
 
+`G` means always, `F` means eventually.
+
+### Invariants
+
+An invariant is written `G (...)` with no `F` inside and is enforced by a guard on every state change.
+
 ### P-1 <same title as in the PRD>
 - Formula: G (<bad thing> => <condition>)
 - Enforced by: C-1
 - How: <one or two sentences>
 - Checked by: CHK-1
 - Holds for any model output: yes
+
+### Temporal properties
+
+A temporal property is written `G (<start> => F (<end>))` and is enforced by a timer with the deadline of the PRD.
 
 ### P-2 <same title as in the PRD>
 - Formula: G (<start> => F (<end>))
